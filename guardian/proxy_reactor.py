@@ -160,7 +160,7 @@ class ProxyReactor:
     def __init__(self, cfg: ReactorConfig):
         self.cfg = cfg
         self.client = ControllerClient(cfg.api_base, cfg.api_secret)
-        self._last_hc_ts = 0.0
+        self._last_hc_ts: float | None = None
         self.stats = {
             "fault_events": 0,
             "healthchecks_triggered": 0,
@@ -174,7 +174,7 @@ class ProxyReactor:
             return False
         self.stats["fault_events"] += 1
         now = time.monotonic()
-        if now - self._last_hc_ts >= self.cfg.healthcheck_debounce_sec:
+        if self._last_hc_ts is None or (now - self._last_hc_ts >= self.cfg.healthcheck_debounce_sec):
             self._last_hc_ts = now
             if self.cfg.providers:
                 checked = self.client.trigger_provider_healthchecks(self.cfg.providers)
