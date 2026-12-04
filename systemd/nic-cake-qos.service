@@ -1,0 +1,11 @@
+[Unit]
+Description=Symmetric CAKE SQM + DSCP EF Voice QoS
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/nic-cake-qos.sh eth0
+
+[Install]
+WantedBy=multi-user.target

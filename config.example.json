@@ -1,0 +1,37 @@
+{
+  "tunnel_guard": {
+    "api_listen_host": "127.0.0.1",
+    "api_listen_port": 18765,
+    "api_upstream_host": "127.0.0.1",
+    "api_upstream_port": 8765,
+    "allowed_get_paths": {
+      "/health": 10,
+      "/v1/models": 15
+    },
+    "allowed_post_paths": {
+      "/v1/images/generations": {
+        "max_bytes": 4194304,
+        "timeout": 180
+      },
+      "/internal/tts": {
+        "max_bytes": 2097152,
+        "timeout": 120
+      }
+    },
+    "proxy_listen_host": "127.0.0.1",
+    "proxy_listen_port": 17897,
+    "proxy_upstream_host": "127.0.0.1",
+    "proxy_upstream_port": 7897,
+    "resolve_dns": true,
+    "allow_fake_ip_for_domains": true
+  },
+  "proxy_reactor": {
+    "api_base": "http://127.0.0.1:9090",
+    "api_secret": "",
+    "providers": ["provider-primary", "provider-backup"],
+    "control_plane_hosts": ["api.example.com"],
+    "state_file": "/run/user/1000/proxy-reactor-state.json",
+    "healthcheck_debounce_sec": 15.0,
+    "heartbeat_interval_sec": 20.0
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Event-Driven Sub-Second Proxy Self-Healing Reactor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m guardian.proxy_reactor --config /etc/headless-guardian/config.json
+WorkingDirectory=/opt/linux-headless-guardian
+Restart=always
+RestartSec=3
+OOMScoreAdjust=-500
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Parameterized zstd zram Swap Device
+DefaultDependencies=no
+Before=swap.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=ZRAM_SIZE=4G
+Environment=ZRAM_ALGO=zstd
+Environment=ZRAM_PRIO=100
+ExecStart=/usr/local/sbin/zram-swap-setup.sh start
+ExecStop=/usr/local/sbin/zram-swap-setup.sh stop
+
+[Install]
+WantedBy=swap.target

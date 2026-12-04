@@ -1,0 +1,18 @@
+[Unit]
+Description=Zero-Trust Dual-Port Reverse-Tunnel Guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m guardian.tunnel_guard --config /etc/headless-guardian/config.json
+WorkingDirectory=/opt/linux-headless-guardian
+Restart=always
+RestartSec=2
+OOMScoreAdjust=-500
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
